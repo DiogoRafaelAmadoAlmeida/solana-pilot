@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0d1112">
+  <title>Solana Pilot — Trading Desk</title>
+  <link rel="stylesheet" href="/assets/app.css">
+  <script src="/assets/app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#overview" aria-label="Solana Pilot home">
+        <span class="brand-mark"><i></i><i></i><i></i></span>
+        <span><strong>pilot</strong><small>SOLANA TRADING DESK</small></span>
+      </a>
+      <div class="side-label">WORKSPACE</div>
+      <nav class="side-nav" aria-label="Main navigation">
+        <a class="nav-item active" href="#overview"><span class="nav-icon">◈</span>Overview</a>
+        <a class="nav-item" href="#markets"><span class="nav-icon">⌕</span>Token scanner <span class="nav-count" id="nav-market-count">—</span></a>
+        <a class="nav-item" href="#positions"><span class="nav-icon">▤</span>Positions <span class="nav-count" id="nav-position-count">0</span></a>
+        <a class="nav-item" href="#activity"><span class="nav-icon">↗</span>Activity</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="sidebar-card">
+          <div class="sidebar-card-top"><span class="pulse-dot"></span><span>LOCAL ENGINE</span></div>
+          <div class="sidebar-card-value">Running on this device</div>
+          <div class="sidebar-card-sub">Keys stay in your encrypted local vault.</div>
+        </div>
+        <div class="sidebar-foot"><span class="tiny-shield">⌑</span> Built for Solana <span class="version">v1.0</span></div>
+      </div>
+    </aside>
+
+    <main class="main-content" id="overview">
+      <header class="topbar">
+        <div class="crumb"><span>Workspace</span><span class="crumb-slash">/</span><strong>Overview</strong></div>
+        <div class="top-actions">
+          <span class="network-pill"><span class="network-dot"></span> Solana Mainnet</span>
+          <button class="icon-button" id="refresh-button" title="Refresh dashboard" aria-label="Refresh dashboard">↻</button>
+          <button class="avatar" id="wallet-avatar" aria-label="Wallet settings">W</button>
+        </div>
+      </header>
+
+      <div class="page-wrap">
+        <section class="welcome-row">
+          <div>
+            <div class="eyebrow"><span class="eyebrow-line"></span> YOUR PERSONAL SOLANA TERMINAL</div>
+            <h1>Trade at your own pace<span class="heading-period">.</span></h1>
+            <p class="welcome-sub">Scan fresh markets, follow your positions, and let your strategy work.</p>
+          </div>
+          <div class="date-card"><span class="date-icon">◷</span><span id="local-date">—</span><span class="date-divider"></span><span id="local-time">—</span></div>
+        </section>
+
+        <section class="control-panel">
+          <div class="control-status">
+            <div class="control-icon" id="engine-icon"><span>◈</span></div>
+            <div><div class="control-title-row"><h2 id="engine-title">Engine paused</h2><span class="status-badge paused" id="engine-badge">PAUSED</span></div><p id="engine-copy">Markets are still being scanned. Start the engine when you’re ready.</p></div>
+          </div>
+          <div class="control-actions">
+            <div class="mode-select-wrap"><span class="mode-caption">MODE</span><select id="mode-select" aria-label="Trading mode"><option value="paper">Paper</option><option value="live">Live trading</option></select></div>
+            <button class="button button-primary" id="engine-toggle"><span class="button-play">▶</span> Start engine</button>
+            <button class="button button-quiet" id="scan-button">Scan markets <span>↗</span></button>
+          </div>
+        </section>
+
+        <section class="metrics-grid" aria-label="Account overview">
+          <article class="metric-card metric-highlight">
+            <div class="metric-top"><span>OPEN POSITIONS</span><span class="metric-icon mint-icon">◫</span></div>
+            <div class="metric-value"><span id="metric-positions">0</span><span class="metric-unit">/ <span id="metric-max-positions">5</span></span></div>
+            <div class="metric-foot"><span class="foot-dot"></span><span id="positions-caption">No positions open</span></div>
+          </article>
+          <article class="metric-card">
+            <div class="metric-top"><span>SESSION P&L</span><span class="metric-icon">↗</span></div>
+            <div class="metric-value" id="metric-pnl">+$0.00 <small>USD</small></div>
+            <div class="metric-foot"><span class="metric-note" id="pnl-note">Realized today · paper</span></div>
+          </article>
+          <article class="metric-card">
+            <div class="metric-top"><span>ACCOUNT BALANCE</span><span class="metric-icon">◉</span></div>
+            <div class="metric-value" id="metric-wallet">$15.00 <small>USD</small></div>
+            <div class="metric-foot"><span class="metric-note" id="wallet-caption">Paper account</span></div>
+          </article>
+          <article class="metric-card">
+            <div class="metric-top"><span>SCAN UNIVERSE</span><span class="metric-icon">⌕</span></div>
+            <div class="metric-value" id="metric-markets">0</div>
+            <div class="metric-foot"><span class="metric-note" id="scan-caption">Waiting for first scan</span></div>
+          </article>
+        </section>
+
+        <div class="content-grid">
+          <div class="main-column">
+            <section class="panel portfolio-panel" aria-labelledby="portfolio-title">
+              <div class="panel-heading">
+                <div><div class="panel-kicker">PERFORMANCE</div><h2 id="portfolio-title">Trading activity</h2></div>
+                <div class="chart-legend"><span class="legend-dot"></span> Cumulative realized P&amp;L · <span id="chart-unit">USD</span> <span class="chart-range">TODAY</span></div>
+              </div>
+              <div class="chart-wrap">
+                <div class="chart-ylabels"><span>+0.4</span><span>+0.2</span><span>0</span><span>−0.2</span><span>−0.4</span></div>
+                <svg id="pnl-chart" viewBox="0 0 800 180" preserveAspectRatio="none" role="img" aria-label="Cumulative realized P and L chart">
+                  <defs><linearGradient id="chartFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="#8cf2c6" stop-opacity=".19"/><stop offset="100%" stop-color="#8cf2c6" stop-opacity="0"/></linearGradient></defs>
+                  <path class="chart-gridline" d="M0 20H800 M0 55H800 M0 90H800 M0 125H800 M0 160H800"/>
+                  <path id="chart-area" class="chart-area" d="M0,90 L800,90 L800,160 L0,160 Z"/>
+                  <path id="chart-line" class="chart-line" d="M0,90 L800,90"/>
+                  <circle id="chart-dot" class="chart-dot" cx="800" cy="90" r="4"/>
+                </svg>
+                <div class="chart-xlabels"><span>Start</span><span>Trades</span><span>Now</span></div>
+              </div>
+              <div class="chart-bottom"><div><span class="chart-bottom-label">CLOSED TRADES</span><strong id="chart-trades">0</strong></div><div><span class="chart-bottom-label">WIN RATE</span><strong id="chart-winrate">—</strong></div><div><span class="chart-bottom-label" id="chart-equity-label">PAPER EQUITY</span><strong id="chart-equity">$15.00</strong></div><button class="text-button" id="flatten-button">Flatten all positions <span>→</span></button></div>
+            </section>
+
+            <section class="panel" id="positions">
+              <div class="panel-heading section-heading">
+                <div><div class="panel-kicker">YOUR CAPITAL</div><h2>Open positions <span class="heading-count" id="position-heading-count">0</span></h2></div>
+                <a class="panel-link" href="#markets">Explore tokens <span>↗</span></a>
+              </div>
+              <div class="table-scroll"><table class="data-table"><thead><tr><th>ASSET</th><th>ENTRY BASIS / MARK</th><th>SIZE</th><th>UNREALIZED P&amp;L</th><th>HELD</th><th></th></tr></thead><tbody id="positions-body"><tr><td colspan="6" class="empty-cell">No open positions yet. Start in paper mode to try the strategy.</td></tr></tbody></table></div>
+            </section>
+
+            <section class="panel market-panel" id="markets">
+              <div class="panel-heading section-heading">
+                <div><div class="panel-kicker">LIVE DISCOVERY</div><h2>Fresh opportunities <span class="live-indicator"><i></i> LIVE</span></h2></div>
+                <div class="market-tools"><label class="search-box"><span>⌕</span><input id="market-search" type="search" placeholder="Search tokens" aria-label="Search tokens"></label><button class="icon-button small" id="market-refresh" title="Rescan">↻</button></div>
+              </div>
+              <div class="market-scroll"><table class="data-table market-table"><thead><tr><th>TOKEN</th><th>5M CHANGE</th><th>LIQUIDITY</th><th>5M VOLUME</th><th>SIGNAL</th><th></th></tr></thead><tbody id="markets-body"><tr><td colspan="6" class="empty-cell"><span class="loading-mini"></span> Looking for fresh Solana pairs…</td></tr></tbody></table></div>
+              <div class="panel-footnote"><span class="footnote-mark">ⓘ</span> Signals use public DEX data and simple heuristics. They are not a safety audit or a prediction.</div>
+            </section>
+
+            <section class="panel" id="activity">
+              <div class="panel-heading section-heading"><div><div class="panel-kicker">RECENT EXECUTIONS</div><h2>Trade activity</h2></div><span class="subtle-label">Newest first</span></div>
+              <div class="activity-list" id="activity-list"><div class="empty-activity">Trade fills and bot events will appear here.</div></div>
+            </section>
+          </div>
+
+          <aside class="right-column">
+            <section class="panel strategy-panel">
+              <div class="panel-heading"><div><div class="panel-kicker">AUTOPILOT</div><h2>Strategy controls</h2></div><button class="gear-button" id="settings-open" title="Edit strategy settings">⚙</button></div>
+              <div class="strategy-summary">
+                <div class="strategy-avatar">⌁</div>
+                <div class="strategy-preset-block">
+                  <div id="strategy-preset" class="strategy-preset-name">Conservative momentum</div>
+                  <span id="strategy-preset-copy">Aligned candles · avoids 15m spikes</span>
+                </div>
+                <span class="strategy-tag" id="strategy-tag">STEADY</span>
+              </div>
+              <div class="settings-list">
+                <div><span>Order size</span><strong id="setting-size">$3.00 USD</strong></div>
+                <div><span>Live budget / fee reserve</span><strong id="setting-budget">$15.00 / $2.00</strong></div>
+                <div><span>Take profit</span><strong id="setting-tp">+12%</strong></div>
+                <div><span>Stop loss</span><strong class="negative" id="setting-sl">−8%</strong></div>
+                <div><span>Max hold</span><strong id="setting-hold">30 min</strong></div>
+                <div><span>Min liquidity</span><strong id="setting-liquidity">$5,000</strong></div>
+                <div><span>5m volume</span><strong id="setting-volume">$1,000</strong></div>
+                <div><span>Max positions</span><strong id="setting-positions">3</strong></div>
+                <div><span>Daily loss cap</span><strong id="setting-loss">$5.00 USD</strong></div>
+              </div>
+              <button class="button button-outline full-button" id="settings-edit">Tune strategy <span>↗</span></button>
+              <button class="button button-outline full-button hidden" id="paper-reset">Reset Paper balance to $15</button>
+              <p class="panel-footnote paper-reset-note hidden" id="paper-reset-note">Resets the balance only. Paper trade history is kept.</p>
+              <div class="strategy-note"><span>✳</span><p>Stop losses can slip in fast markets. The bot cannot guarantee an exit price.</p></div>
+            </section>
+
+            <section class="panel wallet-panel" id="wallet-panel">
+              <div class="panel-heading"><div><div class="panel-kicker">LOCAL VAULT</div><h2>Wallet</h2></div><span class="vault-lock" id="vault-status">LOCKED</span></div>
+              <div id="wallet-setup" class="wallet-setup">
+                <div class="wallet-empty-icon">◉</div><strong>No wallet connected</strong><p>Import a wallet to trade live. Your key is encrypted on this device.</p>
+                <button class="button button-primary full-button" id="wallet-import-open">Import wallet <span>＋</span></button>
+                <div class="wallet-security"><span>⌑</span> Keys are never sent to DEX APIs.</div>
+              </div>
+              <div id="wallet-connected" class="wallet-connected hidden">
+                <div class="address-row"><span class="address-ident">◉</span><div><span class="wallet-address-label">SOLANA ADDRESS</span><strong id="wallet-address">—</strong></div><button class="copy-button" id="copy-address" title="Copy address">▢</button></div>
+                <div class="wallet-balance-row"><span>Native SOL · USD estimate</span><strong id="wallet-sol-balance">—</strong></div>
+                <div class="wallet-balance-status" id="wallet-balance-status">Balance is read from Solana mainnet.</div>
+                <button class="text-button wallet-refresh-button" id="wallet-balance-refresh">Refresh native SOL balance</button>
+                <button class="button button-outline full-button wallet-change-button" id="wallet-change">Change wallet</button>
+                <div class="wallet-actions"><button class="button button-outline" id="wallet-lock">Lock</button><button class="button button-quiet" id="wallet-remove">Remove</button></div>
+              </div>
+              <div class="wallet-divider"></div>
+              <div class="api-key-row"><div><strong>Jupiter API key</strong><span id="api-key-status">Key required for swaps</span></div><button class="text-button" id="api-key-open">Set key</button></div>
+            </section>
+
+            <section class="panel activity-feed-panel">
+              <div class="panel-heading"><div><div class="panel-kicker">ENGINE LOG</div><h2>What’s happening</h2></div><span class="log-dot"></span></div>
+              <div class="event-feed" id="event-feed"><div class="empty-activity">The engine is ready when you are.</div></div>
+            </section>
+
+            <div class="risk-card"><div class="risk-icon">!</div><div><strong>Crypto is high risk</strong><p>New tokens can go to zero. Start with paper mode and only use funds you can afford to lose.</p></div></div>
+          </aside>
+        </div>
+        <footer class="page-footer"><span>Solana Pilot <span class="footer-sep">·</span> Private by design</span><span>Market data by <a href="https://dexscreener.com" target="_blank" rel="noreferrer">DEX Screener</a> <span class="footer-sep">·</span> Swaps by <a href="https://jup.ag" target="_blank" rel="noreferrer">Jupiter</a></span></footer>
+      </div>
+    </main>
+  </div>
+
+  <div class="toast-stack" id="toast-stack" aria-live="polite"></div>
+
+  <dialog class="modal" id="wallet-modal">
+    <form method="dialog" class="modal-close-row"><button class="modal-close" aria-label="Close">×</button></form>
+    <div class="modal-kicker">LOCAL ENCRYPTED VAULT</div><h2 id="wallet-modal-title">Connect a wallet</h2><p class="modal-copy" id="wallet-modal-copy">Your secret is encrypted with a password you choose and stored only in this app’s local database.</p>
+    <div id="wallet-import-form">
+      <label class="field-label" for="wallet-kind">Import method</label><select class="field" id="wallet-kind"><option value="private_key">Private key</option><option value="mnemonic">Seed phrase</option></select>
+      <label class="field-label" for="wallet-secret">Private key</label><textarea class="field secret-field" id="wallet-secret" rows="3" autocomplete="off" spellcheck="false" placeholder="Paste your private key"></textarea>
+      <div id="mnemonic-passphrase-wrap" class="hidden"><label class="field-label" for="mnemonic-passphrase">BIP39 passphrase <span class="optional-label">OPTIONAL</span></label><input class="field" type="password" id="mnemonic-passphrase" autocomplete="off"></div>
+      <div id="mnemonic-derivation-wrap" class="hidden">
+        <label class="field-label" for="wallet-derivation">Solana derivation path</label><select class="field" id="wallet-derivation"><option value="bip44_change">Phantom standard · m/44'/501'/account'/0'</option><option value="bip44">Legacy BIP44 · m/44'/501'/account'</option></select>
+        <label class="field-label" for="wallet-account-index">Account index <span class="field-hint">Usually 0</span></label><input class="field" type="number" id="wallet-account-index" min="0" max="20" step="1" value="0">
+        <p class="wallet-derivation-note">Seed phrases can derive different addresses. After importing, compare the displayed address with the funded address in your wallet before starting live trading.</p>
+      </div>
+      <label class="field-label" for="wallet-password">Vault password <span class="field-hint">At least 10 characters</span></label><input class="field" type="password" id="wallet-password" autocomplete="new-password" minlength="10">
+      <div class="security-callout"><span>⌑</span><p>Importing a seed phrase gives this local app full control of the wallet. A dedicated, low-balance trading wallet is recommended.</p></div>
+      <button class="button button-primary full-button modal-submit" id="wallet-import-submit" type="button">Encrypt &amp; connect</button>
+    </div>
+    <div id="wallet-unlock-form" class="hidden"><label class="field-label" for="unlock-password">Vault password</label><input class="field" type="password" id="unlock-password" autocomplete="current-password"><button class="button button-primary full-button modal-submit" id="wallet-unlock-submit" type="button">Unlock wallet</button></div>
+  </dialog>
+
+  <dialog class="modal settings-modal" id="settings-modal">
+    <form method="dialog" class="modal-close-row"><button class="modal-close" aria-label="Close">×</button></form>
+    <div class="modal-kicker">CONSERVATIVE MOMENTUM</div><h2>Set your guardrails</h2><p class="modal-copy">The strategy requires fresh, aligned 1m, 5m, and 15m candles before an automatic entry. Adjust the risk limits below.</p>
+    <div class="settings-form-grid">
+      <label><span>Paper order size <small>USD per entry</small></span><input class="field" id="cfg-paper-size" type="number" min="0.25" max="15" step="0.25"></label>
+      <label><span>Live order size <small>USD per entry</small></span><input class="field" id="cfg-live-size" type="number" min="1" max="2000" step="1"><small class="field-equivalent" id="live-size-equivalent">SOL equivalent unavailable</small></label>
+      <label><span>Paper max positions <small>Maximum at once</small></span><input class="field" id="cfg-positions" type="number" min="1" max="12" step="1"></label>
+      <label><span>Live max positions <small>Maximum at once</small></span><input class="field" id="cfg-live-positions" type="number" min="1" max="12" step="1"></label>
+      <label><span>Live wallet budget <small>USD from the native SOL balance</small></span><input class="field" id="cfg-live-budget" type="number" min="5" max="2000" step="1"><small class="field-equivalent" id="live-budget-equivalent">SOL equivalent unavailable</small></label>
+      <label><span>Live fee reserve <small>USD kept available for fees and account setup</small></span><input class="field" id="cfg-live-reserve" type="number" min="1" max="500" step="0.5"><small class="field-equivalent" id="live-reserve-equivalent">SOL equivalent unavailable</small></label>
+      <label><span>Take profit <small>Exit above entry</small></span><input class="field" id="cfg-tp" type="number" min="1" max="100" step="1"></label>
+      <label><span>Stop loss <small>Exit below entry</small></span><input class="field" id="cfg-sl" type="number" min="1" max="80" step="1"></label>
+      <label><span>Max hold <small>Minutes per position</small></span><input class="field" id="cfg-hold" type="number" min="1" max="240" step="1"></label>
+      <label><span>Paper daily loss cap <small>USD, pauses new entries</small></span><input class="field" id="cfg-paper-loss" type="number" min="0.25" max="15" step="0.25"></label>
+      <label><span>Live daily loss cap <small>USD, pauses new entries</small></span><input class="field" id="cfg-live-loss" type="number" min="1" max="2000" step="1"><small class="field-equivalent" id="live-loss-equivalent">SOL equivalent unavailable</small></label>
+      <label><span>Minimum liquidity <small>USD in the pool</small></span><input class="field" id="cfg-liquidity" type="number" min="500" max="10000000" step="500"></label>
+      <label><span>Minimum 5m volume <small>USD traded</small></span><input class="field" id="cfg-volume" type="number" min="100" max="10000000" step="100"></label>
+    </div>
+    <div class="settings-modal-foot"><span>Daily loss cap uses realized P&amp;L and pauses new entries.</span><button class="button button-primary" id="settings-save">Save strategy</button></div>
+  </dialog>
+
+  <dialog class="modal compact-modal" id="api-key-modal">
+    <form method="dialog" class="modal-close-row"><button class="modal-close" aria-label="Close">×</button></form>
+    <div class="modal-kicker">REQUIRED · FREE KEY AVAILABLE</div><h2>Jupiter API key</h2><p class="modal-copy">Jupiter requires an API key for live swaps. Get a free key from Jupiter and add it here. The key stays in memory and clears when the app restarts.</p>
+    <label class="field-label" for="jupiter-key-input">API key</label><input class="field" id="jupiter-key-input" type="password" autocomplete="off" placeholder="Paste your free API key">
+    <div class="settings-modal-foot"><a class="text-button" href="https://developers.jup.ag/portal" target="_blank" rel="noreferrer">Get a free key ↗</a><button class="button button-primary" id="jupiter-key-save">Save key</button></div>
+  </dialog>
+</body>
+</html>

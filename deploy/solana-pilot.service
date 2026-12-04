@@ -1,0 +1,22 @@
+[Unit]
+Description=Solana Pilot local trading dashboard
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=%h/Documents/Codex/2026-11-08/build-me-a-fully-autonomous-solana
+ExecStart=%h/Documents/Codex/2026-11-08/build-me-a-fully-autonomous-solana/.venv/bin/python run.py
+Environment=HOST=127.0.0.1
+Environment=PORT=8787
+Environment=OPEN_BROWSER=0
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=%h/Documents/Codex/2026-11-08/build-me-a-fully-autonomous-solana/data
+
+[Install]
+WantedBy=default.target
